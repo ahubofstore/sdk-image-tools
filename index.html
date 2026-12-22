@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>SDK Image Tools — 15 Free Photo Tools Online</title>
-<meta name="description" content="15 free photo tools that run in your browser: photo to URL, background remover, format converter, compressor, resizer, collage maker, EXIF tools and more. No upload, no sign-up.">
+<meta name="description" content="15 free photo tools: photo to URL with a short hosted link you can share on WhatsApp, background remover, format converter, compressor, resizer, collage maker, EXIF tools and more. No sign-up.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -119,6 +119,8 @@ table.exif td:first-child{font-weight:700;width:42%;color:var(--muted)}
 .swatch{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);cursor:pointer;padding:0;text-align:left;min-width:104px}
 .swatch i{display:block;height:44px}
 .swatch span{display:block;padding:6px 9px;font-family:"IBM Plex Mono",monospace;font-size:.8rem}
+.progress{height:14px;border-radius:999px;background:var(--surface2);overflow:hidden;border:1.5px solid var(--line)}
+.progress i{display:block;height:100%;background:var(--brand);border-radius:999px;transition:width .2s}
 .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(20px);
   background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%)}
@@ -166,7 +168,7 @@ footer.site{margin-top:56px;border-top:1.5px solid var(--line);background:var(--
     <div class="hero">
       <div>
         <h1>15 free photo tools, <span>right in your browser</span></h1>
-        <p class="lead">Convert, compress, resize, remove backgrounds, make collages and memes, check EXIF data and more. Your photo is processed on your own device — it is never uploaded to a server.</p>
+        <p class="lead">Convert, compress, resize, remove backgrounds, make collages and memes, check EXIF data and more. Photo to URL uploads your photo to the server and gives you a short link to share anywhere; the other 14 tools process photos on your own device.</p>
         <div class="cta">
           <a class="btn primary" href="#all-tools">Browse all 15 tools</a>
           <button class="btn ghost" id="hero-sample">Try with a sample photo</button>
@@ -174,8 +176,8 @@ footer.site{margin-top:56px;border-top:1.5px solid var(--line);background:var(--
       </div>
       <div class="hero-art" aria-label="At a glance">
         <div class="row"><b>15</b><span>photo tools, all free</span></div>
-        <div class="row"><b>0</b><span>uploads — files stay on your device</span></div>
-        <div class="row"><b>6</b><span>output formats incl. PNG, JPG, WEBP, GIF</span></div>
+        <div class="row"><b>1</b><span>server tool — short shareable photo link</span></div>
+        <div class="row"><b>14</b><span>tools run on your device, no upload</span></div>
         <div class="row"><b>No</b><span>sign-up or account needed</span></div>
       </div>
     </div>
@@ -209,7 +211,7 @@ footer.site{margin-top:56px;border-top:1.5px solid var(--line);background:var(--
       </div>
     </div>
     <div class="grid" id="tool-grid"></div>
-    <p class="note" style="margin-top:18px">Honest note: every tool runs locally in your browser. Results — especially background removal — depend on the photo itself; a plain, single-colour background works best there.</p>
+    <p class="note" style="margin-top:18px">Honest note: only Photo to URL uploads your photo (to the server, for the short link) — the other 14 tools run locally in your browser. Background removal depends on the photo itself; a plain, single-colour background works best there.</p>
   </section>
 
   <!-- ABOUT -->
@@ -218,7 +220,7 @@ footer.site{margin-top:56px;border-top:1.5px solid var(--line);background:var(--
     <p>SDK Image Tools is a free collection of <b>15 everyday photo tools</b> built for students, shopkeepers, sellers and creators who need quick edits without installing heavy software.</p>
     <h3>What you can do here</h3>
     <ul>
-      <li>Turn a photo into a URL (data link) you can paste into a web page.</li>
+      <li>Turn a photo into a short hosted URL you can share on WhatsApp or paste into a web page.</li>
       <li>Remove a plain background and download a transparent PNG.</li>
       <li>Convert between PNG, JPG, WEBP, BMP and GIF (AVIF where your browser supports it).</li>
       <li>Compress and resize photos for WhatsApp, forms and websites.</li>
@@ -227,17 +229,19 @@ footer.site{margin-top:56px;border-top:1.5px solid var(--line);background:var(--
       <li>Sharpen, add a vintage look, and size photos for social media.</li>
     </ul>
     <h3>How it works</h3>
-    <p>Everything happens <b>inside your browser</b> using your device's own processing. No photo is sent to a server, so the tools also work on slow connections once the page has loaded. Very large photos may be scaled down for some effects so your phone does not run out of memory.</p>
-    <p>This version needs no database and no account — every tool runs in your browser. If storage or user accounts are added in the future, they will be powered by Supabase on the site owner's own account, and this page will say so clearly before anything is stored.</p>
+    <p>The <b>Photo to URL</b> tool uploads your photo to the server (Cloudinary) and returns a short link — anyone who has that link can view the photo, so do not upload private photos. The other <b>14 tools</b> work entirely <b>inside your browser</b> using your device's own processing, so they also work on slow connections once the page has loaded. Very large photos may be scaled down for some effects so your phone does not run out of memory.</p>
+    <p>No account is needed. Photo storage for the Photo to URL tool runs on the site owner's own Cloudinary account.</p>
     <p>Questions or a tool you want added? Email <a href="mailto:ahubofstore@gmail.com">ahubofstore@gmail.com</a>.</p>
   </section>
 
   <!-- PRIVACY -->
   <section id="view-privacy" class="page" hidden>
     <h2>Privacy Policy</h2>
-    <p><b>Short version: your photos never leave your device.</b></p>
+    <p><b>Short version: only the Photo to URL tool uploads your photo — the other 14 tools never send it anywhere.</b></p>
     <h3>Photos you open</h3>
-    <p>When you choose a photo in any tool, it is read by your browser and processed locally. It is not uploaded, stored, or shared by this website. Closing the tab removes it from memory.</p>
+    <p>In 14 of the 15 tools, your photo is read by your browser and processed locally. It is not uploaded, stored, or shared, and closing the tab removes it from memory.</p>
+    <h3>Photo to URL uploads</h3>
+    <p>When you use Photo to URL, the photo you choose is uploaded to Cloudinary storage on the site owner's account so a short link can be created. <b>Anyone who has that link can view the photo</b>, so do not upload private or sensitive photos with this tool. The link stays live until the photo is deleted from the storage account.</p>
     <h3>Downloads</h3>
     <p>Edited photos are generated in your browser and saved directly to your device when you tap Download.</p>
     <h3>Data we collect</h3>
@@ -265,7 +269,7 @@ footer.site{margin-top:56px;border-top:1.5px solid var(--line);background:var(--
 
 <footer class="site">
   <div class="wrap foot">
-    <span><b style="color:var(--ink)">SDK Image Tools</b> — free photo tools that run in your browser.</span>
+    <span><b style="color:var(--ink)">SDK Image Tools</b> — free photo tools — short photo links plus 14 in-browser tools.</span>
     <nav aria-label="Footer">
       <button data-nav="home">Tools</button>
       <button data-nav="about">About</button>
@@ -313,7 +317,7 @@ var ICONS={
 
 /* ---------- tool catalogue ---------- */
 var TOOLS=[
- {id:"url",icon:"link",name:"Photo to URL",desc:"Turn a photo into a copyable URL (data link) for web pages and HTML."},
+ {id:"url",icon:"link",name:"Photo to URL",desc:"Upload a photo and get a short link to share anywhere — WhatsApp, HTML, Markdown, CSS."},
  {id:"bg",icon:"cut",name:"PNG Background Remover",desc:"Remove a plain background and download a transparent PNG."},
  {id:"convert",icon:"swap",name:"All Extension Converter",desc:"Convert PNG, JPG, WEBP, BMP and GIF — AVIF where supported."},
  {id:"compress",icon:"compress",name:"Image Compressor",desc:"Shrink photo file size for WhatsApp, forms and websites."},
@@ -331,7 +335,7 @@ var TOOLS=[
 ];
 
 /* ---------- state ---------- */
-var state={tool:null,file:null,img:null,imgURL:null,collageFiles:[],collageImgs:[],socialPreset:null,outBlob:null,outName:"photo.png",exifText:""};
+var state={tool:null,file:null,img:null,imgURL:null,collageFiles:[],collageImgs:[],socialPreset:null,outBlob:null,outName:"photo.png",exifText:"",uploadedUrl:null,uploadedFor:null,uploadedBytes:null,uploadingFor:null,uploadPct:0,urlAutoUpload:false};
 var canvas=$("#stage-canvas"),ctx=canvas.getContext("2d",{willReadFrequently:true});
 
 function renderGrid(filter){
@@ -366,6 +370,8 @@ function loadImageFile(file,cb){
 }
 function setMainPhoto(file,img,url){
   state.file=file;state.img=img;state.imgURL=url;
+  if(state.uploadedFor!==file){state.uploadedUrl=null;state.uploadedFor=null;state.uploadedBytes=null}
+  state.urlAutoUpload=(state.tool==="url");
   var info=$("#file-info");
   if(info)info.innerHTML="<b>"+esc(file.name)+"</b><br>"+img.naturalWidth+" × "+img.naturalHeight+" px · "+fmtBytes(file.size);
   syncResizeFields();
@@ -581,9 +587,9 @@ var SOCIAL=[
 ];
 function controlsFor(id){
   switch(id){
-    case "url":return dropHTML()+selectField("opt-format","URL format",[["original","Original file (exact copy)"],["image/png","PNG"],["image/jpeg","JPG (smaller)"],["image/webp","WEBP (smallest)"]])+
-      rangeField("opt-quality","Quality (JPG / WEBP)",30,100,85,"%")+
-      '<p class="note">This creates a <b>data URL</b> — the photo itself encoded as text. It works in HTML/CSS and documents, but it is long and is not a hosted internet link.</p>';
+    case "url":return dropHTML()+
+      '<p class="note"><b>Server wala tool:</b> photo choose karte hi server par upload hogi aur <b>chhota link</b> milega jo WhatsApp, HTML, Markdown aur CSS mein chalega.</p>'+
+      '<p class="note">Link jiske paas hoga wo photo dekh sakega, is liye private photo upload na karo. Photo 10 MB se chhoti rakho — bari photo pehle Compressor tool se chhoti kar lo. Baqi 14 tools mein photo tumhare device se bahar nahi jati.</p>';
     case "bg":return dropHTML()+rangeField("opt-tol","Background tolerance",5,120,42)+rangeField("opt-feather","Edge softness",0,60,18)+
       '<p class="note"><b>Honest note:</b> this removes the colour found in the photo corners. It works well on a plain, single-colour background (white wall, solid colour). Busy backgrounds will not come out clean — try raising tolerance slowly.</p>';
     case "convert":return dropHTML()+selectField("opt-format","Convert to",FORMAT_OPTS)+rangeField("opt-quality","Quality (JPG / WEBP / AVIF)",30,100,92,"%")+
@@ -750,29 +756,77 @@ function stdDownload(type,quality,suffix,label){
   setActions([{label:label||"⬇ Download photo",kind:"primary",fn:function(){downloadCanvas(type,quality,suffix)}}]);
 }
 function processURL(){
-  drawSource(100000);showCanvas();setExtra("");
-  var fmt=val("opt-format"),q=num("opt-quality",85)/100;
-  var finish=function(dataUrl,sizeNote){
-    setExtra('<div class="field"><label for="url-out">Your photo URL (data link)</label>'+
-      '<textarea class="out-text" id="url-out" readonly>'+esc(dataUrl)+"</textarea></div>");
-    setMeta("Length: <b>"+dataUrl.length.toLocaleString()+" characters</b> · "+sizeNote+" · Original file: "+fmtBytes(state.file.size));
-    setActions([
-      {label:"Copy URL",kind:"primary",fn:function(){copyText(dataUrl,"Photo URL copied")}},
-      {label:"Copy HTML <img> tag",kind:"brand",fn:function(){copyText('<img src="'+dataUrl+'" alt="photo">',"HTML img tag copied")}},
-      {label:"Download as .txt",kind:"ghost",fn:function(){downloadBlob(new Blob([dataUrl],{type:"text/plain"}),baseName(state.file.name)+"-url.txt")}}
-    ]);
-  };
-  if(fmt==="original"){
-    var r=new FileReader();
-    r.onload=function(){finish(r.result,"exact copy of your file")};
-    r.readAsDataURL(state.file);
-  }else{
-    canvasBlob(fmt,q).then(function(blob){
-      if(!blob){toast("That format is not supported here — try PNG");return}
-      var r=new FileReader();r.onload=function(){finish(r.result,"re-encoded, about "+fmtBytes(blob.size))};
-      r.readAsDataURL(blob);
-    });
+  drawSource(1200);showCanvas();setExtra("");canvas.onclick=null;
+  if(state.uploadedUrl&&state.uploadedFor===state.file){showUploadedLink();return}
+  if(state.uploadingFor===state.file){showUploadProgress(state.uploadPct||0);return}
+  if(state.urlAutoUpload){uploadToServer();return}
+  setExtra('<p class="note">Ye photo abhi server par upload nahi hui. Chhota link banane ke liye upload karo — link jiske paas hoga wo photo dekh sakega.</p>');
+  setMeta(state.img.naturalWidth+" \u00d7 "+state.img.naturalHeight+" px \u00b7 "+fmtBytes(state.file.size));
+  setActions([{label:"\u2601 Server par upload karo",kind:"primary",fn:function(){state.urlAutoUpload=true;uploadToServer()}}]);
+}
+function showUploadProgress(pct){
+  setExtra('<div class="field"><label>Server par upload ho raha hai\u2026</label><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div></div>');
+  setMeta("Upload progress: <b>"+pct+"%</b> \u00b7 "+esc(state.file.name)+" \u00b7 "+fmtBytes(state.file.size));
+  setActions([]);
+}
+function showUploadError(msg){
+  setExtra('<p class="note" style="color:var(--accent);font-weight:700">'+esc(msg)+"</p>");
+  setMeta("");
+  setActions([{label:"Dobara try karo",kind:"primary",fn:function(){uploadToServer()}}]);
+}
+function uploadToServer(){
+  var file=state.file;if(!file)return;
+  if(file.size>10*1024*1024){
+    showUploadError("Photo bohat bari hai ("+fmtBytes(file.size)+"). Server par 10 MB tak ki photo upload hoti hai \u2014 pehle Compressor tool se photo chhoti karke dobara try karo.");
+    return;
   }
+  state.uploadingFor=file;state.uploadPct=0;showUploadProgress(0);
+  var fd=new FormData();
+  fd.append("file",file);
+  fd.append("upload_preset","sdk_unsigned");
+  var xhr=new XMLHttpRequest();
+  xhr.open("POST","https://api.cloudinary.com/v1_1/f9snwuzd/image/upload",true);
+  xhr.upload.onprogress=function(e){
+    if(e.lengthComputable){
+      state.uploadPct=Math.round(e.loaded/e.total*100);
+      if(state.tool==="url"&&state.file===file)showUploadProgress(state.uploadPct);
+    }
+  };
+  xhr.onload=function(){
+    state.uploadingFor=null;
+    var data=null;try{data=JSON.parse(xhr.responseText)}catch(e){}
+    if(xhr.status>=200&&xhr.status<300&&data&&data.secure_url){
+      state.uploadedUrl=data.secure_url;state.uploadedFor=file;state.uploadedBytes=data.bytes||file.size;
+      if(state.tool==="url"&&state.file===file){showUploadedLink();toast("Chhota link tayyar hai")}
+    }else{
+      var detail=data&&data.error&&data.error.message?data.error.message:"";
+      if(state.tool==="url"&&state.file===file)
+        showUploadError("Upload nahi ho saka. Internet check karke dobara try karo."+(detail?" ("+detail+")":""));
+    }
+  };
+  xhr.onerror=function(){
+    state.uploadingFor=null;
+    if(state.tool==="url"&&state.file===file)
+      showUploadError("Upload nahi ho saka. Internet connection check karke dobara try karo.");
+  };
+  xhr.send(fd);
+}
+function showUploadedLink(){
+  var url=state.uploadedUrl;
+  setExtra('<div class="field"><label for="url-out">Tumhara chhota link (server link)</label>'+
+    '<input type="text" id="url-out" readonly value="'+esc(url)+'"></div>'+
+    '<p class="note">Ye link WhatsApp par bhej sakte ho, wahan photo khul jayegi. Link jiske paas hoga wo photo dekh sakega.</p>');
+  setMeta("Link length: <b>"+url.length+" characters</b> \u00b7 Photo size: "+fmtBytes(state.uploadedBytes||state.file.size)+
+    " \u00b7 "+state.img.naturalWidth+" \u00d7 "+state.img.naturalHeight+" px");
+  setActions([
+    {label:"Copy Link",kind:"primary",fn:function(){copyText(url,"Chhota link copy ho gaya")}},
+    {label:"Link kholo",kind:"brand",fn:function(){window.open(url,"_blank","noopener")}},
+    {label:"Copy HTML",kind:"ghost",fn:function(){copyText('<img src="'+url+'" alt="photo">',"HTML code copy ho gaya")}},
+    {label:"Copy Markdown",kind:"ghost",fn:function(){copyText("![photo]("+url+")","Markdown code copy ho gaya")}},
+    {label:"Copy CSS",kind:"ghost",fn:function(){copyText('background-image: url("'+url+'");',"CSS code copy ho gaya")}}
+  ]);
+  var inp=$("#url-out");
+  if(inp)inp.addEventListener("click",function(){inp.select()});
 }
 function processBG(){
   var d=drawSource(1600);showCanvas();setExtra("");
