@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>SDK Image Tools — 15 Free Photo Tools Online</title>
+<meta name="description" content="15 free photo tools that run in your browser: photo to URL, background remover, format converter, compressor, resizer, collage maker, EXIF tools and more. No upload, no sign-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f5; --surface:#ffffff; --surface2:#e6edf2; --ink:#0d1b26; --muted:#51636f;
+  --line:#cfdce4; --brand:#0b6e7d; --brand-ink:#ffffff; --accent:#e85d2a; --accent-soft:#fdeee7;
+  --good:#177245; --checker:#d7dee3; --shadow:0 10px 30px rgba(13,27,38,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0a141c; --surface:#12202c; --surface2:#182b3a; --ink:#ecf4f8; --muted:#a7bcc8;
+    --line:#274153; --brand:#1593a8; --accent:#ff7a45; --accent-soft:#2c2019; --good:#4cc38a;
+    --checker:#22384a; --shadow:0 10px 30px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sora",system-ui,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button,[role="button"],select,summary{min-height:40px}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]){min-height:40px}
+a{color:var(--brand)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* header */
+header.site{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:3px solid var(--brand)}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+.logo .mark{width:38px;height:38px;border-radius:10px;background:var(--brand);display:grid;place-items:center;flex:none}
+.logo .mark svg{width:22px;height:22px}
+.logo em{font-style:normal;color:var(--accent)}
+nav.main{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav.main button{background:none;border:0;padding:9px 13px;border-radius:9px;cursor:pointer;font-weight:600;color:var(--muted)}
+nav.main button:hover,nav.main button.active{background:var(--surface2);color:var(--ink)}
+
+/* hero */
+.hero{padding:44px 0 8px;display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 14px}
+.hero h1 span{color:var(--brand)}
+.hero p.lead{color:var(--muted);font-size:1.08rem;margin:0 0 20px;max-width:34em}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:11px;padding:11px 18px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.brand{background:var(--brand);color:var(--brand-ink)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero-art{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.hero-art .row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed var(--line);padding:9px 2px}
+.hero-art .row:last-child{border-bottom:0}
+.hero-art b{font-family:"IBM Plex Mono",monospace;font-size:1.35rem;color:var(--brand)}
+.hero-art span{color:var(--muted);font-size:.92rem;text-align:right}
+.note{font-size:.9rem;color:var(--muted)}
+
+/* search + grid */
+.tools-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:34px 0 16px}
+.tools-head h2{margin:0;font-size:1.6rem;letter-spacing:-.02em}
+.search{position:relative;flex:1;max-width:380px;min-width:220px}
+.search input{width:100%;padding:11px 14px 11px 40px;border:1.5px solid var(--line);border-radius:11px;background:var(--surface)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;opacity:.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:18px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,transform .15s;width:100%}
+.card:hover{border-color:var(--brand);transform:translateY(-2px)}
+.card .top{display:flex;justify-content:space-between;align-items:center}
+.card .ico{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center}
+.card .ico svg{width:24px;height:24px;stroke:var(--accent)}
+.card .num{font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:.85rem}
+.card h3{margin:0;font-size:1.05rem;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+.card .open{font-weight:700;color:var(--brand);font-size:.92rem}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:34px 0}
+
+/* workspace */
+#workspace{scroll-margin-top:128px;margin:30px 0 10px;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+#workspace[hidden]{display:none}
+.ws-head{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1.5px solid var(--line);flex-wrap:wrap}
+.ws-head h2{margin:0;font-size:1.35rem;letter-spacing:-.02em}
+.ws-head .num{font-family:"IBM Plex Mono",monospace;background:var(--brand);color:#fff;border-radius:8px;padding:3px 9px;font-size:.85rem}
+.ws-head p{margin:2px 0 0;color:var(--muted);font-size:.94rem;flex-basis:100%}
+.ws-head .close{margin-left:auto;background:var(--surface2);border:0;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:700}
+.ws-body{display:grid;grid-template-columns:340px 1fr;gap:0}
+.ws-controls{padding:20px 22px;border-right:1.5px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.ws-stage{padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:20px 14px;text-align:center;cursor:pointer;background:var(--bg)}
+.drop:hover,.drop.over{border-color:var(--brand)}
+.drop b{display:block;margin-bottom:2px}
+.drop span{color:var(--muted);font-size:.88rem}
+.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+.field input[type="text"],.field input[type="number"],.field select,.field textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.field input[type="range"]{width:100%;accent-color:var(--brand);min-height:32px}
+.field input[type="color"]{width:64px;height:40px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:3px;cursor:pointer}
+.field .val{font-family:"IBM Plex Mono",monospace;color:var(--brand);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;gap:9px;align-items:center;font-weight:600;font-size:.93rem;cursor:pointer;padding:6px 0}
+.check input{width:20px;height:20px;accent-color:var(--brand)}
+.presets{display:flex;flex-wrap:wrap;gap:7px}
+.presets button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:.88rem}
+.presets button.sel{background:var(--brand);color:#fff;border-color:var(--brand)}
+.stage-box{border:1.5px solid var(--line);border-radius:14px;min-height:280px;display:grid;place-items:center;padding:14px;
+  background:repeating-conic-gradient(var(--checker) 0% 25%,var(--surface) 0% 50%) 0 0/22px 22px;overflow:hidden}
+.stage-box canvas,.stage-box img{max-width:100%;max-height:520px;height:auto;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.stage-empty{color:var(--muted);text-align:center;background:var(--surface);border-radius:12px;padding:26px 30px}
+.meta{font-family:"IBM Plex Mono",monospace;font-size:.86rem;color:var(--muted);word-break:break-word}
+.meta b{color:var(--good)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.out-text{width:100%;min-height:110px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-family:"IBM Plex Mono",monospace;font-size:.8rem;word-break:break-all}
+table.exif{width:100%;border-collapse:collapse;font-size:.93rem}
+table.exif td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-word}
+table.exif td:first-child{font-weight:700;width:42%;color:var(--muted)}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.swatch{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);cursor:pointer;padding:0;text-align:left;min-width:104px}
+.swatch i{display:block;height:44px}
+.swatch span{display:block;padding:6px 9px;font-family:"IBM Plex Mono",monospace;font-size:.8rem}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+/* pages */
+.page{max-width:780px;margin:0 auto;padding:40px 0 10px}
+.page h2{font-size:2rem;letter-spacing:-.02em;margin:0 0 14px}
+.page h3{margin:26px 0 8px}
+.page p,.page li{color:var(--muted)}
+.page b{color:var(--ink)}
+[hidden]{display:none!important}
+footer.site{margin-top:56px;border-top:1.5px solid var(--line);background:var(--surface)}
+.foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding:22px 0;color:var(--muted);font-size:.92rem}
+.foot nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.foot nav button{background:none;border:0;cursor:pointer;font-weight:600;color:var(--muted);padding:8px 10px}
+.foot nav button:hover{color:var(--ink)}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:30px}
+  .ws-body{grid-template-columns:1fr}
+  .ws-controls{border-right:0;border-bottom:1.5px solid var(--line)}
+  nav.main{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#" data-nav="home" aria-label="SDK Image Tools home">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></span>
+      SDK <em>Image Tools</em>
+    </a>
+    <nav class="main" aria-label="Main">
+      <button data-nav="home" class="active">Tools</button>
+      <button data-nav="about">About</button>
+      <button data-nav="privacy">Privacy Policy</button>
+      <button data-nav="contact">Contact</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HOME -->
+  <section id="view-home">
+    <div class="hero">
+      <div>
+        <h1>15 free photo tools, <span>right in your browser</span></h1>
+        <p class="lead">Convert, compress, resize, remove backgrounds, make collages and memes, check EXIF data and more. Your photo is processed on your own device — it is never uploaded to a server.</p>
+        <div class="cta">
+          <a class="btn primary" href="#all-tools">Browse all 15 tools</a>
+          <button class="btn ghost" id="hero-sample">Try with a sample photo</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="At a glance">
+        <div class="row"><b>15</b><span>photo tools, all free</span></div>
+        <div class="row"><b>0</b><span>uploads — files stay on your device</span></div>
+        <div class="row"><b>6</b><span>output formats incl. PNG, JPG, WEBP, GIF</span></div>
+        <div class="row"><b>No</b><span>sign-up or account needed</span></div>
+      </div>
+    </div>
+
+    <section id="workspace" hidden aria-live="polite">
+      <div class="ws-head">
+        <span class="num" id="ws-num">01</span>
+        <h2 id="ws-title">Tool</h2>
+        <button class="close" id="ws-close" type="button">✕ Close</button>
+        <p id="ws-desc"></p>
+      </div>
+      <div class="ws-body">
+        <div class="ws-controls" id="ws-controls"></div>
+        <div class="ws-stage">
+          <div class="stage-box" id="stage-box">
+            <div class="stage-empty" id="stage-empty">Your photo preview will appear here.<br>Choose a photo on the left to begin.</div>
+            <canvas id="stage-canvas" hidden></canvas>
+          </div>
+          <div id="stage-extra"></div>
+          <div class="meta" id="stage-meta"></div>
+          <div class="actions" id="stage-actions"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tools-head" id="all-tools">
+      <h2>All photo tools</h2>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="tool-search" type="search" placeholder="Search tools… e.g. compress" aria-label="Search tools">
+      </div>
+    </div>
+    <div class="grid" id="tool-grid"></div>
+    <p class="note" style="margin-top:18px">Honest note: every tool runs locally in your browser. Results — especially background removal — depend on the photo itself; a plain, single-colour background works best there.</p>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="view-about" class="page" hidden>
+    <h2>About SDK Image Tools</h2>
+    <p>SDK Image Tools is a free collection of <b>15 everyday photo tools</b> built for students, shopkeepers, sellers and creators who need quick edits without installing heavy software.</p>
+    <h3>What you can do here</h3>
+    <ul>
+      <li>Turn a photo into a URL (data link) you can paste into a web page.</li>
+      <li>Remove a plain background and download a transparent PNG.</li>
+      <li>Convert between PNG, JPG, WEBP, BMP and GIF (AVIF where your browser supports it).</li>
+      <li>Compress and resize photos for WhatsApp, forms and websites.</li>
+      <li>Make collages and memes, blur or pixelate faces and number plates.</li>
+      <li>Pick colours from a photo, view or remove EXIF camera data.</li>
+      <li>Sharpen, add a vintage look, and size photos for social media.</li>
+    </ul>
+    <h3>How it works</h3>
+    <p>Everything happens <b>inside your browser</b> using your device's own processing. No photo is sent to a server, so the tools also work on slow connections once the page has loaded. Very large photos may be scaled down for some effects so your phone does not run out of memory.</p>
+    <p>This version needs no database and no account — every tool runs in your browser. If storage or user accounts are added in the future, they will be powered by Supabase on the site owner's own account, and this page will say so clearly before anything is stored.</p>
+    <p>Questions or a tool you want added? Email <a href="mailto:ahubofstore@gmail.com">ahubofstore@gmail.com</a>.</p>
+  </section>
+
+  <!-- PRIVACY -->
+  <section id="view-privacy" class="page" hidden>
+    <h2>Privacy Policy</h2>
+    <p><b>Short version: your photos never leave your device.</b></p>
+    <h3>Photos you open</h3>
+    <p>When you choose a photo in any tool, it is read by your browser and processed locally. It is not uploaded, stored, or shared by this website. Closing the tab removes it from memory.</p>
+    <h3>Downloads</h3>
+    <p>Edited photos are generated in your browser and saved directly to your device when you tap Download.</p>
+    <h3>Data we collect</h3>
+    <p>This page itself does not ask for an account and does not set tracking cookies. If the site is hosted with analytics or advertising in the future, those providers may collect standard usage data under their own policies; this page will be updated if that changes.</p>
+    <h3>EXIF data</h3>
+    <p>The EXIF Viewer reads camera information from your photo locally so you can see it. The EXIF Remover creates a clean copy without that data. Neither sends anything anywhere.</p>
+    <h3>Contact</h3>
+    <p>For privacy questions, email <a href="mailto:ahubofstore@gmail.com">ahubofstore@gmail.com</a>.</p>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="view-contact" class="page" hidden>
+    <h2>Contact</h2>
+    <p>Found a bug, or want a new photo tool added? Send an email and describe the tool or the problem — a screenshot helps.</p>
+    <p><b>Email:</b> <a href="mailto:ahubofstore@gmail.com">ahubofstore@gmail.com</a></p>
+    <p><a class="btn brand" href="mailto:ahubofstore@gmail.com?subject=SDK%20Image%20Tools">Write an email</a></p>
+    <h3>Before you write</h3>
+    <ul>
+      <li>Background removal works best on a plain, single-colour background.</li>
+      <li>AVIF export depends on your browser; PNG/JPG/WEBP work everywhere.</li>
+      <li>For the smallest file size, try the Compressor with WEBP output.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <span><b style="color:var(--ink)">SDK Image Tools</b> — free photo tools that run in your browser.</span>
+    <nav aria-label="Footer">
+      <button data-nav="home">Tools</button>
+      <button data-nav="about">About</button>
+      <button data-nav="privacy">Privacy Policy</button>
+      <button data-nav="contact">Contact</button>
+    </nav>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}
+function fmtBytes(n){if(n==null||isNaN(n))return"—";if(n<1024)return n+" B";if(n<1048576)return (n/1024).toFixed(1)+" KB";return (n/1048576).toFixed(2)+" MB"}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function copyText(txt,msg){
+  function done(){toast(msg||"Copied to clipboard")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}
+  else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("Copy failed — select and copy manually")}ta.remove()}
+}
+function downloadBlob(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);toast("Downloading "+name)}
+function baseName(name){return (name||"photo").replace(/\.[^.]+$/,"")||"photo"}
+
+/* ---------- icons (inline SVG paths) ---------- */
+function icon(paths){return '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>'}
+var ICONS={
+ link:icon('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>'),
+ cut:icon('<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/>'),
+ swap:icon('<path d="m17 3 4 4-4 4"/><path d="M21 7H8"/><path d="m7 21-4-4 4-4"/><path d="M3 17h13"/>'),
+ compress:icon('<path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/>'),
+ resize:icon('<path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="M9 21H3v-6"/><path d="m3 21 7-7"/>'),
+ grid:icon('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>'),
+ type:icon('<path d="M5 7V5h14v2"/><path d="M12 5v14"/><path d="M9 19h6"/>'),
+ blur:icon('<circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>'),
+ pixel:icon('<rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8" fill="currentColor" stroke="none" opacity=".45"/><rect x="3" y="13" width="8" height="8" fill="currentColor" stroke="none" opacity=".45"/><rect x="13" y="13" width="8" height="8"/>'),
+ drop:icon('<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/>'),
+ info:icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>'),
+ shield:icon('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/>'),
+ spark:icon('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/>'),
+ film:icon('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>'),
+ share:icon('<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>')
+};
+
+/* ---------- tool catalogue ---------- */
+var TOOLS=[
+ {id:"url",icon:"link",name:"Photo to URL",desc:"Turn a photo into a copyable URL (data link) for web pages and HTML."},
+ {id:"bg",icon:"cut",name:"PNG Background Remover",desc:"Remove a plain background and download a transparent PNG."},
+ {id:"convert",icon:"swap",name:"All Extension Converter",desc:"Convert PNG, JPG, WEBP, BMP and GIF — AVIF where supported."},
+ {id:"compress",icon:"compress",name:"Image Compressor",desc:"Shrink photo file size for WhatsApp, forms and websites."},
+ {id:"resize",icon:"resize",name:"Image Resizer",desc:"Change photo width and height to exact pixels or a percentage."},
+ {id:"collage",icon:"grid",name:"Photo Collage Maker",desc:"Combine several photos into one grid or strip collage."},
+ {id:"meme",icon:"type",name:"Meme / Text on Photo",desc:"Add bold top and bottom text to any photo."},
+ {id:"blur",icon:"blur",name:"Blur Photo",desc:"Blur a whole photo — handy for backgrounds and privacy."},
+ {id:"pixelate",icon:"pixel",name:"Pixelate Photo",desc:"Mosaic-pixelate a photo to hide faces or plates."},
+ {id:"picker",icon:"drop",name:"Color Picker from Photo",desc:"Tap any point to get its HEX and RGB colour, plus a palette."},
+ {id:"exifview",icon:"info",name:"EXIF Data Viewer",desc:"See camera, date, settings and GPS stored inside a photo."},
+ {id:"exifstrip",icon:"shield",name:"EXIF Remover",desc:"Download a clean copy with camera and location data removed."},
+ {id:"sharpen",icon:"spark",name:"Photo Sharpen",desc:"Make soft or slightly blurry photos look crisper."},
+ {id:"vintage",icon:"film",name:"Vintage / Sepia Effect",desc:"Old-photo sepia tone with vignette and film grain."},
+ {id:"social",icon:"share",name:"Social Media Photo Resizer",desc:"Exact sizes for Instagram, Facebook, YouTube, X and WhatsApp."}
+];
+
+/* ---------- state ---------- */
+var state={tool:null,file:null,img:null,imgURL:null,collageFiles:[],collageImgs:[],socialPreset:null,outBlob:null,outName:"photo.png",exifText:""};
+var canvas=$("#stage-canvas"),ctx=canvas.getContext("2d",{willReadFrequently:true});
+
+function renderGrid(filter){
+  var g=$("#tool-grid");g.innerHTML="";var q=(filter||"").trim().toLowerCase();var shown=0;
+  TOOLS.forEach(function(t,i){
+    if(q && (t.name+" "+t.desc).toLowerCase().indexOf(q)<0)return;
+    shown++;
+    var b=document.createElement("button");b.className="card";b.type="button";
+    b.innerHTML='<span class="top"><span class="ico">'+ICONS[t.icon]+'</span><span class="num">'+String(i+1).padStart(2,"0")+" / 15</span></span>"+
+      "<h3>"+esc(t.name)+"</h3><p>"+esc(t.desc)+'</p><span class="open">Open tool →</span>';
+    b.addEventListener("click",function(){openTool(t.id)});
+    g.appendChild(b);
+  });
+  if(!shown)g.innerHTML='<div class="empty">No tool matches “'+esc(filter)+'”. Try “resize”, “blur” or “EXIF”.</div>';
+}
+$("#tool-search").addEventListener("input",function(e){renderGrid(e.target.value)});
+
+/* navigation */
+function showView(name){
+  ["home","about","privacy","contact"].forEach(function(v){$("#view-"+v).hidden=(v!==name)});
+  $$("nav.main button").forEach(function(b){b.classList.toggle("active",b.dataset.nav===name)});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$$("[data-nav]").forEach(function(el){el.addEventListener("click",function(e){e.preventDefault();showView(el.dataset.nav)})});
+
+/* ---------- image loading ---------- */
+function loadImageFile(file,cb){
+  var url=URL.createObjectURL(file);var img=new Image();
+  img.onload=function(){cb(img,url)};
+  img.onerror=function(){toast("That file could not be read as a photo")};
+  img.src=url;
+}
+function setMainPhoto(file,img,url){
+  state.file=file;state.img=img;state.imgURL=url;
+  var info=$("#file-info");
+  if(info)info.innerHTML="<b>"+esc(file.name)+"</b><br>"+img.naturalWidth+" × "+img.naturalHeight+" px · "+fmtBytes(file.size);
+  syncResizeFields();
+  process();
+}
+function makeSamplePhoto(){
+  var c=document.createElement("canvas");c.width=960;c.height=640;var x=c.getContext("2d");
+  var sky=x.createLinearGradient(0,0,0,640);sky.addColorStop(0,"#7ec8e3");sky.addColorStop(.55,"#cfeef7");sky.addColorStop(.56,"#8fbf6f");sky.addColorStop(1,"#4e7d3a");
+  x.fillStyle=sky;x.fillRect(0,0,960,640);
+  x.fillStyle="#ffd93b";x.beginPath();x.arc(810,110,58,0,7);x.fill();
+  x.fillStyle="#ffffff";[[180,110,90],[260,95,65],[560,80,70]].forEach(function(cl){x.beginPath();x.ellipse(cl[0],cl[1],cl[2],cl[2]*.42,0,0,7);x.fill()});
+  x.fillStyle="#5b8a72";x.beginPath();x.moveTo(0,360);x.lineTo(260,180);x.lineTo(520,360);x.closePath();x.fill();
+  x.fillStyle="#476e5a";x.beginPath();x.moveTo(340,360);x.lineTo(640,150);x.lineTo(960,360);x.closePath();x.fill();
+  x.fillStyle="#fff";x.beginPath();x.moveTo(585,195);x.lineTo(640,150);x.lineTo(698,196);x.lineTo(664,182);x.lineTo(640,200);x.lineTo(614,182);x.closePath();x.fill();
+  x.fillStyle="#b8542e";x.fillRect(120,430,190,130);x.fillStyle="#7a3418";x.beginPath();x.moveTo(100,430);x.lineTo(215,360);x.lineTo(330,430);x.closePath();x.fill();
+  x.fillStyle="#ffe9a8";x.fillRect(150,470,44,44);x.fillRect(240,470,44,44);x.fillStyle="#5a2d12";x.fillRect(198,486,38,74);
+  x.fillStyle="#2e5d33";[420,500,700,790,880].forEach(function(tx,i){var h=110+(i%3)*36;x.beginPath();x.moveTo(tx,560-h);x.lineTo(tx-38,560);x.lineTo(tx+38,560);x.closePath();x.fill();x.fillStyle="#6b4423";x.fillRect(tx-7,560,14,34);x.fillStyle="#2e5d33"});
+  x.fillStyle="#e85d2a";for(var i=0;i<26;i++){x.beginPath();x.arc(40+((i*137)%880),575+((i*53)%50),7,0,7);x.fill()}
+  c.toBlob(function(blob){
+    var file=new File([blob],"sample-photo.png",{type:"image/png"});
+    loadImageFile(file,function(img,url){
+      if(!state.tool)openTool("convert");
+      setMainPhoto(file,img,url);toast("Sample photo loaded — try any tool");
+    });
+  },"image/png");
+}
+$("#hero-sample").addEventListener("click",makeSamplePhoto);
+
+/* ---------- canvas helpers ---------- */
+function fitDims(w,h,max){if(Math.max(w,h)<=max)return[w,h];var s=max/Math.max(w,h);return[Math.round(w*s),Math.round(h*s)]}
+function drawSource(maxDim){
+  var img=state.img;var d=fitDims(img.naturalWidth,img.naturalHeight,maxDim||100000);
+  canvas.width=d[0];canvas.height=d[1];ctx.filter="none";ctx.globalAlpha=1;ctx.drawImage(img,0,0,d[0],d[1]);
+  return d;
+}
+function showCanvas(){canvas.hidden=false;$("#stage-empty").hidden=true}
+function setMeta(html){$("#stage-meta").innerHTML=html||""}
+function setExtra(html){$("#stage-extra").innerHTML=html||""}
+function setActions(list){
+  var box=$("#stage-actions");box.innerHTML="";
+  list.forEach(function(a){
+    var b=document.createElement("button");b.type="button";b.className="btn "+(a.kind||"ghost");b.textContent=a.label;
+    if(a.disabled)b.disabled=true;
+    b.addEventListener("click",a.fn);box.appendChild(b);
+  });
+}
+function canvasBlob(type,quality){
+  return new Promise(function(res){
+    if(type==="image/bmp"){res(encodeBMP(canvas));return}
+    if(type==="image/gif"){res(encodeGIF(canvas));return}
+    canvas.toBlob(function(b){res(b)},type,quality);
+  });
+}
+function downloadCanvas(type,quality,suffix){
+  var ext={"image/png":"png","image/jpeg":"jpg","image/webp":"webp","image/bmp":"bmp","image/gif":"gif","image/avif":"avif"}[type]||"png";
+  canvasBlob(type,quality).then(function(blob){
+    if(!blob){toast("Your browser could not create that format — try PNG or JPG");return}
+    if(type==="image/avif"&&blob.type!=="image/avif"){toast("AVIF is not supported in this browser — saved as PNG instead");ext="png"}
+    downloadBlob(blob,baseName(state.file&&state.file.name)+(suffix||"-sdk")+"."+ext);
+  });
+}
+function estimateSize(type,quality,cb){canvasBlob(type,quality).then(function(b){cb(b)})}
+
+/* BMP encoder (24-bit) */
+function encodeBMP(cv){
+  var w=cv.width,h=cv.height;var data=ctx.getImageData(0,0,w,h).data;
+  var rowSize=Math.floor((24*w+31)/32)*4;var imgSize=rowSize*h;var fileSize=54+imgSize;
+  var buf=new ArrayBuffer(fileSize);var v=new DataView(buf);var bytes=new Uint8Array(buf);
+  bytes[0]=0x42;bytes[1]=0x4D;v.setUint32(2,fileSize,true);v.setUint32(10,54,true);
+  v.setUint32(14,40,true);v.setInt32(18,w,true);v.setInt32(22,h,true);
+  v.setUint16(26,1,true);v.setUint16(28,24,true);v.setUint32(34,imgSize,true);
+  var pos=54;
+  for(var y=h-1;y>=0;y--){var rowStart=pos;
+    for(var x=0;x<w;x++){var i=(y*w+x)*4;bytes[pos++]=data[i+2];bytes[pos++]=data[i+1];bytes[pos++]=data[i]}
+    pos=rowStart+rowSize;
+  }
+  return new Blob([buf],{type:"image/bmp"});
+}
+/* GIF encoder (256-colour 3-3-2 palette + LZW) */
+function encodeGIF(cv){
+  var w=cv.width,h=cv.height;var d=ctx.getImageData(0,0,w,h).data;
+  var pixels=new Uint8Array(w*h);
+  for(var i=0,p=0;i<d.length;i+=4,p++)pixels[p]=((d[i]>>5)<<5)|((d[i+1]>>5)<<2)|(d[i+2]>>6);
+  var out=[];function pushBytes(arr){for(var k=0;k<arr.length;k++)out.push(arr[k])}
+  pushBytes([0x47,0x49,0x46,0x38,0x39,0x61,w&255,w>>8,h&255,h>>8,0xF7,0,0]);
+  for(var c=0;c<256;c++)pushBytes([((c>>5)&7)*255/7|0,((c>>2)&7)*255/7|0,(c&3)*255/3|0]);
+  pushBytes([0x2C,0,0,0,0,w&255,w>>8,h&255,h>>8,0,8]);
+  var CLEAR=256,EOI=257;var dict,codeSize,nextCode;
+  function resetDict(){dict={};for(var k=0;k<256;k++)dict[k]=k;nextCode=258;codeSize=9}
+  resetDict();
+  var bitBuf=0,bitCnt=0,block=[];
+  function emit(code){bitBuf|=code<<bitCnt;bitCnt+=codeSize;while(bitCnt>=8){block.push(bitBuf&255);bitBuf>>=8;bitCnt-=8;if(block.length===255){out.push(255);pushBytes(block);block=[]}}}
+  emit(CLEAR);
+  var prefix=pixels[0];
+  for(var j=1;j<pixels.length;j++){
+    var key=prefix*256+pixels[j];
+    if(dict[key]!==undefined){prefix=dict[key]}
+    else{
+      emit(prefix);
+      if(nextCode<4096){dict[key]=nextCode++;if(nextCode>(1<<codeSize)&&codeSize<12)codeSize++}
+      else{emit(CLEAR);resetDict()}
+      prefix=pixels[j];
+    }
+  }
+  emit(prefix);emit(EOI);
+  if(bitCnt>0)block.push(bitBuf&255);
+  if(block.length){out.push(block.length);pushBytes(block)}
+  out.push(0,0x3B);
+  return new Blob([new Uint8Array(out)],{type:"image/gif"});
+}
+</script>
+<script>
+"use strict";
+/* ---------- EXIF parser (JPEG APP1 / TIFF) ---------- */
+function parseEXIF(buffer){
+  var v=new DataView(buffer);var out={};
+  if(v.byteLength<4||v.getUint16(0)!==0xFFD8)return null;
+  var off=2;
+  while(off+4<=v.byteLength){
+    var marker=v.getUint16(off);
+    if((marker&0xFF00)!==0xFF00)break;
+    var size=v.getUint16(off+2);
+    if(marker===0xFFE1 && off+10<=v.byteLength &&
+       v.getUint32(off+4)===0x45786966 && v.getUint16(off+8)===0){ /* "Exif\0\0" */
+      readTIFF(v,off+10,out);return out;
+    }
+    if(marker===0xFFDA)break;
+    off+=2+size;
+  }
+  return null;
+}
+function readTIFF(v,start,out){
+  var le=v.getUint16(start)===0x4949;
+  var u16=function(o){return v.getUint16(o,le)},u32=function(o){return v.getUint32(o,le)},i32=function(o){return v.getInt32(o,le)};
+  var typeSize={1:1,2:1,3:2,4:4,5:8,7:1,9:4,10:8};
+  var TAGS={0x010F:"Camera make",0x0110:"Camera model",0x0112:"Orientation",0x0131:"Software",0x0132:"Date / time",
+    0x0100:"Image width",0x0101:"Image height",0x829A:"Exposure time",0x829D:"F-number",0x8822:"Exposure program",
+    0x8827:"ISO speed",0x9003:"Date taken (original)",0x9004:"Date digitised",0x9209:"Flash",0x920A:"Focal length",
+    0xA002:"Pixel width",0xA003:"Pixel height",0xA405:"Focal length (35mm)",0x010E:"Description",0x013B:"Artist",0x8298:"Copyright"};
+  function valueAt(entry,type,count){
+    var total=(typeSize[type]||1)*count;
+    var p=total<=4?entry+8:start+u32(entry+8);
+    if(p+total>v.byteLength)return null;
+    var i,vals=[];
+    if(type===2){var s="";for(i=0;i<count;i++){var ch=v.getUint8(p+i);if(ch===0)break;s+=String.fromCharCode(ch)}return s.trim()}
+    for(i=0;i<count;i++){
+      if(type===1||type===7)vals.push(v.getUint8(p+i));
+      else if(type===3)vals.push(u16(p+i*2));
+      else if(type===4)vals.push(u32(p+i*4));
+      else if(type===9)vals.push(i32(p+i*4));
+      else if(type===5){var n=u32(p+i*8),d=u32(p+i*8+4);vals.push(d?n/d:0)}
+      else if(type===10){var n2=i32(p+i*8),d2=i32(p+i*8+4);vals.push(d2?n2/d2:0)}
+    }
+    return count===1?vals[0]:vals;
+  }
+  function fmt(tag,val){
+    if(val==null)return null;
+    if(tag===0x829A&&typeof val==="number")return val<1?"1/"+Math.round(1/val)+" s":val.toFixed(1)+" s";
+    if(tag===0x829D&&typeof val==="number")return "f/"+val.toFixed(1);
+    if(tag===0x920A&&typeof val==="number")return val.toFixed(1)+" mm";
+    if(tag===0x0112)return ["","Normal","Mirrored","Rotated 180°","Mirrored + 180°","Mirrored + 270°","Rotated 90° CW","Mirrored + 90°","Rotated 270° CW"][val]||String(val);
+    if(Array.isArray(val))return val.map(function(x){return typeof x==="number"?+x.toFixed(4):x}).join(", ");
+    if(typeof val==="number")return String(+val.toFixed(4));
+    return String(val);
+  }
+  function readIFD(ifdOff,isGPS){
+    if(!ifdOff)return;
+    var p=start+ifdOff;if(p+2>v.byteLength)return;
+    var count=u16(p);
+    for(var i=0;i<count;i++){
+      var e=p+2+i*12;if(e+12>v.byteLength)break;
+      var tag=u16(e),type=u16(e+2),cnt=u32(e+4);
+      if(tag===0x8769||tag===0xA005){readIFD(u32(e+8),false);continue}
+      if(tag===0x8825){readIFD(u32(e+8),true);continue}
+      var val=valueAt(e,type,cnt);
+      if(isGPS){out["__gps_"+tag]=val;continue}
+      if(TAGS[tag]){var f=fmt(tag,val);if(f)out[TAGS[tag]]=f}
+    }
+  }
+  readIFD(u32(start+4),false);
+  /* GPS to decimal */
+  function dms(a){return Array.isArray(a)&&a.length>=3?a[0]+a[1]/60+a[2]/3600:null}
+  var lat=dms(out["__gps_2"]),lon=dms(out["__gps_4"]);
+  if(lat!=null&&lon!=null){
+    if(out["__gps_1"]==="S")lat=-lat;if(out["__gps_3"]==="W")lon=-lon;
+    out["GPS location"]=lat.toFixed(6)+", "+lon.toFixed(6);
+  }
+  Object.keys(out).forEach(function(k){if(k.indexOf("__gps_")===0)delete out[k]});
+}
+
+/* ---------- controls per tool ---------- */
+function dropHTML(multiple){
+  return '<div class="field"><div class="drop" id="drop" role="button" tabindex="0" aria-label="Choose photo">'+
+    "<b>"+(multiple?"Choose photos":"Choose a photo")+"</b><span>Tap to browse, or drag &amp; drop here</span></div>"+
+    '<input type="file" id="file-input" accept="image/*" '+(multiple?"multiple ":"")+'hidden>'+
+    '<div class="meta" id="file-info" style="margin-top:8px"></div>'+
+    '<button type="button" class="btn ghost" id="sample-btn" style="margin-top:8px">Use sample photo</button></div>';
+}
+function rangeField(id,label,min,max,val,unit){
+  return '<div class="field"><label for="'+id+'">'+label+' <span class="val" id="'+id+'-val">'+val+(unit||"")+'</span></label>'+
+    '<input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+val+'"></div>';
+}
+function selectField(id,label,opts){
+  return '<div class="field"><label for="'+id+'">'+label+'</label><select id="'+id+'">'+
+    opts.map(function(o){return '<option value="'+o[0]+'">'+o[1]+"</option>"}).join("")+"</select></div>";
+}
+var FORMAT_OPTS=[["image/png","PNG"],["image/jpeg","JPG"],["image/webp","WEBP"],["image/bmp","BMP"],["image/gif","GIF"],["image/avif","AVIF (if browser supports)"]];
+var SOCIAL=[
+ ["Instagram post (square)","1080x1080"],["Instagram portrait","1080x1350"],["Instagram / FB story & reel","1080x1920"],
+ ["Facebook cover","1640x924"],["Facebook post","1200x630"],["Profile photo (FB / WhatsApp DP)","720x720"],
+ ["YouTube thumbnail","1280x720"],["YouTube banner","2560x1440"],["X (Twitter) header","1500x500"],
+ ["LinkedIn cover","1584x396"],["WhatsApp status","1080x1920"],["Pinterest pin","1000x1500"]
+];
+function controlsFor(id){
+  switch(id){
+    case "url":return dropHTML()+selectField("opt-format","URL format",[["original","Original file (exact copy)"],["image/png","PNG"],["image/jpeg","JPG (smaller)"],["image/webp","WEBP (smallest)"]])+
+      rangeField("opt-quality","Quality (JPG / WEBP)",30,100,85,"%")+
+      '<p class="note">This creates a <b>data URL</b> — the photo itself encoded as text. It works in HTML/CSS and documents, but it is long and is not a hosted internet link.</p>';
+    case "bg":return dropHTML()+rangeField("opt-tol","Background tolerance",5,120,42)+rangeField("opt-feather","Edge softness",0,60,18)+
+      '<p class="note"><b>Honest note:</b> this removes the colour found in the photo corners. It works well on a plain, single-colour background (white wall, solid colour). Busy backgrounds will not come out clean — try raising tolerance slowly.</p>';
+    case "convert":return dropHTML()+selectField("opt-format","Convert to",FORMAT_OPTS)+rangeField("opt-quality","Quality (JPG / WEBP / AVIF)",30,100,92,"%")+
+      '<p class="note">GIF is limited to 256 colours, so photos may look grainy. AVIF only works in browsers that support encoding it.</p>';
+    case "compress":return dropHTML()+rangeField("opt-quality","Quality",5,100,70,"%")+selectField("opt-format","Output format",[["image/jpeg","JPG"],["image/webp","WEBP (smaller)"],["image/png","PNG"]])+
+      selectField("opt-maxw","Max width",[["0","Keep original size"],["1920","1920 px"],["1280","1280 px"],["800","800 px"],["480","480 px"]]);
+    case "resize":return dropHTML()+
+      '<div class="two"><div class="field"><label for="opt-w">Width (px)</label><input type="number" id="opt-w" min="1"></div>'+
+      '<div class="field"><label for="opt-h">Height (px)</label><input type="number" id="opt-h" min="1"></div></div>'+
+      '<label class="check"><input type="checkbox" id="opt-lock" checked> Keep aspect ratio</label>'+
+      '<div class="field"><label>Quick size</label><div class="presets" id="pct-presets">'+
+      [25,50,75,100,150,200].map(function(p){return '<button type="button" data-pct="'+p+'">'+p+"%</button>"}).join("")+"</div></div>"+
+      selectField("opt-format","Output format",FORMAT_OPTS.slice(0,3));
+    case "collage":return dropHTML(true)+
+      selectField("opt-layout","Layout",[["2x2","2 × 2 grid"],["3x3","3 × 3 grid"],["1x3","3 in a row"],["3x1","3 stacked"],["2x3","2 × 3 grid"]])+
+      rangeField("opt-gap","Gap between photos",0,60,12," px")+
+      '<div class="field"><label for="opt-bg">Background colour</label><input type="color" id="opt-bg" value="#ffffff"></div>'+
+      '<p class="note">Pick 2–9 photos. Extra photos beyond the grid are left out; empty cells stay as background.</p>';
+    case "meme":return dropHTML()+
+      '<div class="field"><label for="opt-top">Top text</label><input type="text" id="opt-top" placeholder="TOP TEXT" maxlength="80"></div>'+
+      '<div class="field"><label for="opt-bottom">Bottom text</label><input type="text" id="opt-bottom" placeholder="BOTTOM TEXT" maxlength="80"></div>'+
+      rangeField("opt-size","Text size",4,22,11,"%")+
+      '<div class="two"><div class="field"><label for="opt-color">Text colour</label><input type="color" id="opt-color" value="#ffffff"></div>'+
+      '<div class="field"><label for="opt-outline">Outline colour</label><input type="color" id="opt-outline" value="#000000"></div></div>';
+    case "blur":return dropHTML()+rangeField("opt-radius","Blur strength",1,60,14," px");
+    case "pixelate":return dropHTML()+rangeField("opt-block","Pixel block size",4,90,24," px");
+    case "picker":return dropHTML()+'<p class="note">Tap or click anywhere on the photo to read that exact colour. The palette below the photo shows its main colours — tap one to copy.</p>';
+    case "exifview":return dropHTML()+'<p class="note">Works with JPEG photos from cameras and phones. Screenshots and most downloaded images have no EXIF data.</p>';
+    case "exifstrip":return dropHTML()+selectField("opt-format","Clean copy format",[["image/jpeg","JPG"],["image/png","PNG"],["image/webp","WEBP"]])+
+      '<p class="note">The photo is re-drawn from scratch, so camera model, date and GPS location data are left behind.</p>';
+    case "sharpen":return dropHTML()+rangeField("opt-amount","Sharpen amount",10,220,90,"%");
+    case "vintage":return dropHTML()+rangeField("opt-sepia","Sepia strength",0,100,75,"%")+
+      rangeField("opt-vig","Vignette (dark corners)",0,100,45,"%")+rangeField("opt-grain","Film grain",0,60,14,"%");
+    case "social":return dropHTML()+
+      '<div class="field"><label>Choose a size</label><div class="presets" id="social-presets">'+
+      SOCIAL.map(function(s,i){return '<button type="button" data-i="'+i+'">'+esc(s[0])+" · "+s[1].replace("x","×")+"</button>"}).join("")+"</div></div>"+
+      selectField("opt-fit","Fit style",[["cover","Fill the frame (crop edges)"],["contain","Fit whole photo (add bars)"]])+
+      '<div class="field"><label for="opt-bg">Bar / background colour</label><input type="color" id="opt-bg" value="#111111"></div>'+
+      selectField("opt-format","Output format",[["image/jpeg","JPG"],["image/png","PNG"],["image/webp","WEBP"]]);
+  }
+  return dropHTML();
+}
+function val(id){var el=document.getElementById(id);return el?el.value:null}
+function num(id,def){var v=parseFloat(val(id));return isNaN(v)?def:v}
+
+function openTool(id){
+  var idx=TOOLS.findIndex(function(t){return t.id===id});var t=TOOLS[idx];
+  state.tool=id;state.socialPreset=state.socialPreset||0;
+  $("#ws-num").textContent=String(idx+1).padStart(2,"0")+" / 15";
+  $("#ws-title").textContent=t.name;$("#ws-desc").textContent=t.desc;
+  $("#ws-controls").innerHTML=controlsFor(id);
+  $("#workspace").hidden=false;
+  wireControls(id);
+  if(state.img&&id!=="collage"){
+    var info=$("#file-info");
+    if(info&&state.file)info.innerHTML="<b>"+esc(state.file.name)+"</b><br>"+state.img.naturalWidth+" × "+state.img.naturalHeight+" px · "+fmtBytes(state.file.size);
+    syncResizeFields();process();
+  }else{
+    canvas.hidden=true;$("#stage-empty").hidden=false;setMeta("");setExtra("");setActions([]);
+    if(id==="collage"&&state.collageImgs.length)process();
+  }
+  $("#workspace").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("#ws-close").addEventListener("click",function(){$("#workspace").hidden=true;state.tool=null});
+
+function wireControls(id){
+  var input=$("#file-input"),drop=$("#drop");
+  drop.addEventListener("click",function(){input.click()});
+  drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();input.click()}});
+  ["dragover","dragenter"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
+  ["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
+  drop.addEventListener("drop",function(e){handleFiles(e.dataTransfer.files)});
+  input.addEventListener("change",function(){handleFiles(input.files);input.value=""});
+  var sb=$("#sample-btn");if(sb)sb.addEventListener("click",function(){
+    if(id==="collage"){makeSampleCollage()}else makeSamplePhoto();
+  });
+  var debounce;
+  $$("#ws-controls input, #ws-controls select").forEach(function(el){
+    if(el.id==="file-input")return;
+    el.addEventListener("input",function(){
+      var lab=document.getElementById(el.id+"-val");
+      if(lab)lab.textContent=el.value+(/opt-radius|opt-block|opt-gap/.test(el.id)?" px":/opt-quality|opt-size|opt-sepia|opt-vig|opt-grain|opt-amount/.test(el.id)?"%":"");
+      clearTimeout(debounce);debounce=setTimeout(process,120);
+    });
+    el.addEventListener("change",process);
+  });
+  if(id==="resize"){
+    var wEl=$("#opt-w"),hEl=$("#opt-h");
+    wEl.addEventListener("input",function(){if($("#opt-lock").checked&&state.img){var r=state.img.naturalHeight/state.img.naturalWidth;hEl.value=Math.max(1,Math.round(num("opt-w",0)*r))}});
+    hEl.addEventListener("input",function(){if($("#opt-lock").checked&&state.img){var r=state.img.naturalWidth/state.img.naturalHeight;wEl.value=Math.max(1,Math.round(num("opt-h",0)*r))}});
+    $$("#pct-presets button").forEach(function(b){b.addEventListener("click",function(){
+      if(!state.img){toast("Choose a photo first");return}
+      var p=+b.dataset.pct/100;wEl.value=Math.round(state.img.naturalWidth*p);hEl.value=Math.round(state.img.naturalHeight*p);process();
+    })});
+  }
+  if(id==="social"){
+    $$("#social-presets button").forEach(function(b,i){
+      b.classList.toggle("sel",i===state.socialPreset);
+      b.addEventListener("click",function(){state.socialPreset=i;$$("#social-presets button").forEach(function(x,j){x.classList.toggle("sel",j===i)});process()});
+    });
+  }
+}
+function handleFiles(files){
+  if(!files||!files.length)return;
+  if(state.tool==="collage"){
+    var list=Array.prototype.slice.call(files).filter(function(f){return f.type.indexOf("image/")===0}).slice(0,9);
+    if(!list.length){toast("Please choose image files");return}
+    state.collageFiles=list;state.collageImgs=[];var done=0;
+    list.forEach(function(f,i){loadImageFile(f,function(img){state.collageImgs[i]=img;if(++done===list.length){
+      $("#file-info").innerHTML="<b>"+list.length+" photos</b> ready for the collage";process();
+    }})});
+    return;
+  }
+  var file=files[0];
+  if(file.type.indexOf("image/")!==0){toast("Please choose an image file");return}
+  loadImageFile(file,function(img,url){setMainPhoto(file,img,url)});
+}
+function makeSampleCollage(){
+  var hues=[["#e85d2a","#f4a259"],["#0b6e7d","#5bc0be"],["#5b4b8a","#9d8bd0"],["#2e7d4f","#8fce6e"]];
+  state.collageImgs=[];state.collageFiles=[];
+  hues.forEach(function(pair,i){
+    var c=document.createElement("canvas");c.width=600;c.height=600;var x=c.getContext("2d");
+    var g=x.createLinearGradient(0,0,600,600);g.addColorStop(0,pair[0]);g.addColorStop(1,pair[1]);x.fillStyle=g;x.fillRect(0,0,600,600);
+    x.fillStyle="rgba(255,255,255,.85)";x.beginPath();x.arc(300,270,110,0,7);x.fill();
+    x.fillStyle=pair[0];x.font="800 120px Sora,sans-serif";x.textAlign="center";x.fillText(String(i+1),300,315);
+    var img=new Image();img.onload=function(){state.collageImgs[i]=img;
+      if(state.collageImgs.filter(Boolean).length===4){$("#file-info").innerHTML="<b>4 sample photos</b> ready";process()}};
+    img.src=c.toDataURL("image/png");
+  });
+}
+function syncResizeFields(){
+  if(state.tool!=="resize"||!state.img)return;
+  var w=$("#opt-w"),h=$("#opt-h");
+  if(w&&!w.value)w.value=state.img.naturalWidth;
+  if(h&&!h.value)h.value=state.img.naturalHeight;
+}
+</script>
+<script>
+"use strict";
+/* ---------- processing ---------- */
+function needPhoto(){return state.img}
+function process(){
+  var id=state.tool;if(!id)return;
+  if(id==="collage"){processCollage();return}
+  if(!needPhoto()){canvas.hidden=true;$("#stage-empty").hidden=false;setMeta("");setExtra("");setActions([]);return}
+  switch(id){
+    case "url":return processURL();
+    case "bg":return processBG();
+    case "convert":return processConvert();
+    case "compress":return processCompress();
+    case "resize":return processResize();
+    case "meme":return processMeme();
+    case "blur":return processBlur();
+    case "pixelate":return processPixelate();
+    case "picker":return processPicker();
+    case "exifview":return processExifView();
+    case "exifstrip":return processExifStrip();
+    case "sharpen":return processSharpen();
+    case "vintage":return processVintage();
+    case "social":return processSocial();
+  }
+}
+function stdDownload(type,quality,suffix,label){
+  setActions([{label:label||"⬇ Download photo",kind:"primary",fn:function(){downloadCanvas(type,quality,suffix)}}]);
+}
+function processURL(){
+  drawSource(100000);showCanvas();setExtra("");
+  var fmt=val("opt-format"),q=num("opt-quality",85)/100;
+  var finish=function(dataUrl,sizeNote){
+    setExtra('<div class="field"><label for="url-out">Your photo URL (data link)</label>'+
+      '<textarea class="out-text" id="url-out" readonly>'+esc(dataUrl)+"</textarea></div>");
+    setMeta("Length: <b>"+dataUrl.length.toLocaleString()+" characters</b> · "+sizeNote+" · Original file: "+fmtBytes(state.file.size));
+    setActions([
+      {label:"Copy URL",kind:"primary",fn:function(){copyText(dataUrl,"Photo URL copied")}},
+      {label:"Copy HTML <img> tag",kind:"brand",fn:function(){copyText('<img src="'+dataUrl+'" alt="photo">',"HTML img tag copied")}},
+      {label:"Download as .txt",kind:"ghost",fn:function(){downloadBlob(new Blob([dataUrl],{type:"text/plain"}),baseName(state.file.name)+"-url.txt")}}
+    ]);
+  };
+  if(fmt==="original"){
+    var r=new FileReader();
+    r.onload=function(){finish(r.result,"exact copy of your file")};
+    r.readAsDataURL(state.file);
+  }else{
+    canvasBlob(fmt,q).then(function(blob){
+      if(!blob){toast("That format is not supported here — try PNG");return}
+      var r=new FileReader();r.onload=function(){finish(r.result,"re-encoded, about "+fmtBytes(blob.size))};
+      r.readAsDataURL(blob);
+    });
+  }
+}
+function processBG(){
+  var d=drawSource(1600);showCanvas();setExtra("");
+  var w=d[0],h=d[1],tol=num("opt-tol",42),feather=Math.max(1,num("opt-feather",18));
+  var imgData=ctx.getImageData(0,0,w,h),px=imgData.data;
+  /* sample background colour from the four corners */
+  var corners=[[2,2],[w-3,2],[2,h-3],[w-3,h-3]],bg=[0,0,0];
+  corners.forEach(function(c){var i=(c[1]*w+c[0])*4;bg[0]+=px[i]/4;bg[1]+=px[i+1]/4;bg[2]+=px[i+2]/4});
+  var removed=0;
+  for(var i=0;i<px.length;i+=4){
+    var dr=px[i]-bg[0],dg=px[i+1]-bg[1],db=px[i+2]-bg[2];
+    var dist=Math.sqrt(dr*dr+dg*dg+db*db);
+    if(dist<tol){px[i+3]=0;removed++}
+    else if(dist<tol+feather){px[i+3]=Math.round(255*(dist-tol)/feather)}
+  }
+  ctx.putImageData(imgData,0,0);
+  var pct=Math.round(removed/(w*h)*100);
+  setMeta("Background colour removed: rgb("+bg.map(Math.round).join(", ")+") · <b>"+pct+"% of pixels</b> made transparent · "+w+" × "+h+" px"+
+    (pct<3?"<br>Very little was removed — the background may not be one plain colour. Try a higher tolerance.":"")+
+    (pct>92?"<br>Almost everything was removed — lower the tolerance.":""));
+  stdDownload("image/png",undefined,"-no-bg","⬇ Download transparent PNG");
+}
+function processConvert(){
+  drawSource(100000);showCanvas();setExtra("");
+  var fmt=val("opt-format"),q=num("opt-quality",92)/100;
+  var ext=fmt.split("/")[1].replace("jpeg","jpg").toUpperCase();
+  setMeta("Original: "+state.img.naturalWidth+" × "+state.img.naturalHeight+" px · "+fmtBytes(state.file.size)+" → converting to <b>"+ext+"</b>");
+  estimateSize(fmt,q,function(b){
+    if(state.tool!=="convert")return;
+    if(b)setMeta("Original: "+fmtBytes(state.file.size)+" → "+ext+" size: <b>"+fmtBytes(b.size)+"</b> · "+canvas.width+" × "+canvas.height+" px"+
+      (fmt==="image/avif"&&b.type!=="image/avif"?"<br>AVIF encoding is not supported in this browser, so the download will be PNG.":""));
+  });
+  stdDownload(fmt,q,"-converted","⬇ Download "+ext);
+}
+function processCompress(){
+  var maxw=num("opt-maxw",0),fmt=val("opt-format"),q=num("opt-quality",70)/100;
+  drawSource(maxw>0?maxw:100000);
+  if(fmt==="image/jpeg"){ /* flatten transparency on white */
+    var tmp=document.createElement("canvas");tmp.width=canvas.width;tmp.height=canvas.height;
+    var tx=tmp.getContext("2d");tx.fillStyle="#ffffff";tx.fillRect(0,0,tmp.width,tmp.height);tx.drawImage(canvas,0,0);
+    ctx.drawImage(tmp,0,0);
+  }
+  showCanvas();setExtra("");
+  estimateSize(fmt,q,function(b){
+    if(state.tool!=="compress"||!b)return;
+    var saved=state.file.size?Math.round((1-b.size/state.file.size)*100):0;
+    setMeta("Original: "+fmtBytes(state.file.size)+" → Compressed: <b>"+fmtBytes(b.size)+"</b> ("+(saved>0?saved+"% smaller":saved<0?Math.abs(saved)+"% bigger — raise compression":"same size")+") · "+canvas.width+" × "+canvas.height+" px");
+  });
+  stdDownload(fmt,q,"-compressed","⬇ Download compressed photo");
+}
+function processResize(){
+  var w=Math.max(1,Math.round(num("opt-w",state.img.naturalWidth)));
+  var h=Math.max(1,Math.round(num("opt-h",state.img.naturalHeight)));
+  w=Math.min(w,8000);h=Math.min(h,8000);
+  canvas.width=w;canvas.height=h;ctx.filter="none";ctx.imageSmoothingQuality="high";
+  ctx.drawImage(state.img,0,0,w,h);showCanvas();setExtra("");
+  var fmt=val("opt-format");
+  estimateSize(fmt,0.92,function(b){
+    if(state.tool!=="resize")return;
+    setMeta("Original: "+state.img.naturalWidth+" × "+state.img.naturalHeight+" px → New: <b>"+w+" × "+h+" px</b>"+(b?" · about "+fmtBytes(b.size):""));
+  });
+  stdDownload(fmt,0.92,"-"+w+"x"+h,"⬇ Download resized photo");
+}
+function processCollage(){
+  var imgs=state.collageImgs.filter(Boolean);
+  if(!imgs.length){canvas.hidden=true;$("#stage-empty").hidden=false;setMeta("");setExtra("");setActions([]);return}
+  var layout=val("opt-layout")||"2x2",gap=num("opt-gap",12),bgc=val("opt-bg")||"#ffffff";
+  var cols=+layout[0],rows=+layout[2],cell=520;
+  canvas.width=cols*cell+gap*(cols+1);canvas.height=rows*cell+gap*(rows+1);
+  ctx.fillStyle=bgc;ctx.fillRect(0,0,canvas.width,canvas.height);
+  for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
+    var img=imgs[r*cols+c];if(!img)continue;
+    var x=gap+c*(cell+gap),y=gap+r*(cell+gap);
+    var s=Math.max(cell/img.naturalWidth,cell/img.naturalHeight);
+    var dw=img.naturalWidth*s,dh=img.naturalHeight*s;
+    ctx.save();ctx.beginPath();ctx.rect(x,y,cell,cell);ctx.clip();
+    ctx.drawImage(img,x+(cell-dw)/2,y+(cell-dh)/2,dw,dh);ctx.restore();
+  }
+  showCanvas();setExtra("");
+  setMeta("<b>"+Math.min(imgs.length,cols*rows)+" photos</b> in a "+cols+" × "+rows+" collage · output "+canvas.width+" × "+canvas.height+" px");
+  setActions([
+    {label:"⬇ Download collage (PNG)",kind:"primary",fn:function(){downloadCanvas("image/png",undefined,"-collage")}},
+    {label:"⬇ Download collage (JPG)",kind:"ghost",fn:function(){downloadCanvas("image/jpeg",0.92,"-collage")}}
+  ]);
+}
+function wrapText(text,maxWidth,font){
+  ctx.font=font;var words=text.split(/\s+/),lines=[],line="";
+  words.forEach(function(word){
+    var test=line?line+" "+word:word;
+    if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test;
+  });
+  if(line)lines.push(line);return lines;
+}
+function processMeme(){
+  drawSource(1600);showCanvas();setExtra("");
+  var top=(val("opt-top")||"").trim().toUpperCase(),bottom=(val("opt-bottom")||"").trim().toUpperCase();
+  var size=Math.max(14,canvas.width*num("opt-size",11)/100);
+  var font="800 "+size+"px Sora, Arial, sans-serif";
+  ctx.textAlign="center";ctx.textBaseline="top";ctx.lineJoin="round";
+  function drawBlock(text,fromTop){
+    if(!text)return;
+    var lines=wrapText(text,canvas.width*0.92,font),lh=size*1.12;
+    lines.forEach(function(line,i){
+      var y=fromTop?14+i*lh:canvas.height-14-(lines.length-i)*lh;
+      ctx.font=font;ctx.lineWidth=Math.max(3,size/7);ctx.strokeStyle=val("opt-outline")||"#000";
+      ctx.strokeText(line,canvas.width/2,y);
+      ctx.fillStyle=val("opt-color")||"#fff";ctx.fillText(line,canvas.width/2,y);
+    });
+  }
+  drawBlock(top,true);drawBlock(bottom,false);
+  setMeta(top||bottom?"Text added · "+canvas.width+" × "+canvas.height+" px":"Type your top or bottom text on the left.");
+  stdDownload("image/png",undefined,"-meme","⬇ Download meme");
+}
+function processBlur(){
+  var r=num("opt-radius",14),pad=r*2;
+  var d=fitDims(state.img.naturalWidth,state.img.naturalHeight,1600);
+  canvas.width=d[0];canvas.height=d[1];
+  ctx.filter="blur("+r+"px)";
+  ctx.drawImage(state.img,-pad,-pad,d[0]+pad*2,d[1]+pad*2);
+  ctx.filter="none";showCanvas();setExtra("");
+  setMeta("Blur radius <b>"+r+" px</b> · "+d[0]+" × "+d[1]+" px");
+  stdDownload("image/png",undefined,"-blurred","⬇ Download blurred photo");
+}
+function processPixelate(){
+  var block=Math.max(2,num("opt-block",24));
+  var d=fitDims(state.img.naturalWidth,state.img.naturalHeight,1600);
+  var sw=Math.max(1,Math.round(d[0]/block)),sh=Math.max(1,Math.round(d[1]/block));
+  var tmp=document.createElement("canvas");tmp.width=sw;tmp.height=sh;
+  tmp.getContext("2d").drawImage(state.img,0,0,sw,sh);
+  canvas.width=d[0];canvas.height=d[1];
+  ctx.imageSmoothingEnabled=false;ctx.drawImage(tmp,0,0,sw,sh,0,0,d[0],d[1]);
+  ctx.imageSmoothingEnabled=true;showCanvas();setExtra("");
+  setMeta("Pixel block <b>"+block+" px</b> · "+d[0]+" × "+d[1]+" px");
+  stdDownload("image/png",undefined,"-pixelated","⬇ Download pixelated photo");
+}
+function rgbToHex(r,g,b){return "#"+[r,g,b].map(function(x){return x.toString(16).padStart(2,"0")}).join("").toUpperCase()}
+function processPicker(){
+  var d=drawSource(1200);showCanvas();
+  /* dominant palette by coarse bucket counting */
+  var data=ctx.getImageData(0,0,d[0],d[1]).data,buckets={};
+  for(var i=0;i<data.length;i+=16){
+    var key=(data[i]>>5)+"-"+(data[i+1]>>5)+"-"+(data[i+2]>>5);
+    if(!buckets[key])buckets[key]={n:0,r:0,g:0,b:0};
+    var bk=buckets[key];bk.n++;bk.r+=data[i];bk.g+=data[i+1];bk.b+=data[i+2];
+  }
+  var palette=Object.keys(buckets).map(function(k){var b=buckets[k];return{n:b.n,r:Math.round(b.r/b.n),g:Math.round(b.g/b.n),b:Math.round(b.b/b.n)}})
+    .sort(function(a,b){return b.n-a.n}).slice(0,8);
+  setExtra('<div class="field"><label>Main colours in this photo (tap to copy)</label><div class="swatches">'+
+    palette.map(function(c){var hex=rgbToHex(c.r,c.g,c.b);
+      return '<button type="button" class="swatch" data-hex="'+hex+'"><i style="background:'+hex+'"></i><span>'+hex+"</span></button>"}).join("")+"</div></div>");
+  $$("#stage-extra .swatch").forEach(function(s){s.addEventListener("click",function(){copyText(s.dataset.hex,"Copied "+s.dataset.hex)})});
+  setMeta("Tap the photo to pick an exact colour.");
+  setActions([]);
+  canvas.style.cursor="crosshair";
+  canvas.onclick=function(e){
+    if(state.tool!=="picker")return;
+    var rect=canvas.getBoundingClientRect();
+    var x=Math.floor((e.clientX-rect.left)/rect.width*canvas.width);
+    var y=Math.floor((e.clientY-rect.top)/rect.height*canvas.height);
+    var px=ctx.getImageData(Math.max(0,Math.min(x,canvas.width-1)),Math.max(0,Math.min(y,canvas.height-1)),1,1).data;
+    var hex=rgbToHex(px[0],px[1],px[2]);
+    setMeta('Picked colour: <b>'+hex+"</b> · rgb("+px[0]+", "+px[1]+", "+px[2]+")");
+    setActions([
+      {label:"Copy "+hex,kind:"primary",fn:function(){copyText(hex,"Copied "+hex)}},
+      {label:"Copy rgb("+px[0]+", "+px[1]+", "+px[2]+")",kind:"ghost",fn:function(){copyText("rgb("+px[0]+", "+px[1]+", "+px[2]+")","RGB copied")}}
+    ]);
+  };
+}
+function processExifView(){
+  drawSource(1200);showCanvas();canvas.onclick=null;
+  state.file.arrayBuffer().then(function(buf){
+    if(state.tool!=="exifview")return;
+    var exif=null;try{exif=parseEXIF(buf)}catch(e){exif=null}
+    var rows=[["File name",state.file.name],["File size",fmtBytes(state.file.size)],
+      ["Dimensions",state.img.naturalWidth+" × "+state.img.naturalHeight+" px"],["File type",state.file.type||"unknown"]];
+    if(exif&&Object.keys(exif).length){
+      Object.keys(exif).forEach(function(k){rows.push([k,exif[k]])});
+      setMeta("<b>"+Object.keys(exif).length+" EXIF fields</b> found in this photo.");
+    }else{
+      setMeta("No EXIF data found — this photo carries no camera or location information (common for screenshots and downloaded images).");
+    }
+    setExtra('<table class="exif">'+rows.map(function(r){return "<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1])+"</td></tr>"}).join("")+"</table>");
+    state.exifText=rows.map(function(r){return r[0]+": "+r[1]}).join("\n");
+    setActions([
+      {label:"Copy EXIF data",kind:"primary",fn:function(){copyText(state.exifText,"EXIF data copied")}},
+      {label:"Download as .txt",kind:"ghost",fn:function(){downloadBlob(new Blob([state.exifText],{type:"text/plain"}),baseName(state.file.name)+"-exif.txt")}}
+    ]);
+  });
+}
+function processExifStrip(){
+  drawSource(100000);showCanvas();setExtra("");canvas.onclick=null;
+  var fmt=val("opt-format");
+  state.file.arrayBuffer().then(function(buf){
+    if(state.tool!=="exifstrip")return;
+    var exif=null;try{exif=parseEXIF(buf)}catch(e){}
+    var n=exif?Object.keys(exif).length:0;
+    setMeta(n?("<b>"+n+" EXIF fields</b> (camera / date / GPS) will be removed from the download.")
+             :"No EXIF data was found in this photo — the download is still a clean re-encoded copy.");
+  });
+  stdDownload(fmt,0.94,"-clean","⬇ Download clean photo (no EXIF)");
+}
+function processSharpen(){
+  var d=drawSource(1600);showCanvas();setExtra("");
+  var amount=num("opt-amount",90)/100,w=d[0],h=d[1];
+  var src=ctx.getImageData(0,0,w,h),out=ctx.createImageData(w,h);
+  var s=src.data,o=out.data,k=amount;
+  for(var y=0;y<h;y++)for(var x=0;x<w;x++){
+    var i=(y*w+x)*4;
+    var up=(Math.max(y-1,0)*w+x)*4,dn=(Math.min(y+1,h-1)*w+x)*4,
+        lf=(y*w+Math.max(x-1,0))*4,rt=(y*w+Math.min(x+1,w-1))*4;
+    for(var ch=0;ch<3;ch++){
+      o[i+ch]=Math.max(0,Math.min(255,s[i+ch]*(1+4*k)-k*(s[up+ch]+s[dn+ch]+s[lf+ch]+s[rt+ch])));
+    }
+    o[i+3]=s[i+3];
+  }
+  ctx.putImageData(out,0,0);
+  setMeta("Sharpen amount <b>"+Math.round(amount*100)+"%</b> · "+w+" × "+h+" px");
+  stdDownload("image/png",undefined,"-sharpened","⬇ Download sharpened photo");
+}
+function processVintage(){
+  var d=drawSource(1600);showCanvas();setExtra("");
+  var sepia=num("opt-sepia",75)/100,vig=num("opt-vig",45)/100,grain=num("opt-grain",14);
+  var imgData=ctx.getImageData(0,0,d[0],d[1]),px=imgData.data;
+  for(var i=0;i<px.length;i+=4){
+    var r=px[i],g=px[i+1],b=px[i+2];
+    var sr=Math.min(255,r*0.393+g*0.769+b*0.189);
+    var sg=Math.min(255,r*0.349+g*0.686+b*0.168);
+    var sb=Math.min(255,r*0.272+g*0.534+b*0.131);
+    var noise=(Math.random()-0.5)*grain*2.2;
+    px[i]=r+(sr-r)*sepia+noise;px[i+1]=g+(sg-g)*sepia+noise;px[i+2]=b+(sb-b)*sepia+noise;
+  }
+  ctx.putImageData(imgData,0,0);
+  if(vig>0){
+    var grad=ctx.createRadialGradient(d[0]/2,d[1]/2,Math.min(d[0],d[1])*0.35,d[0]/2,d[1]/2,Math.max(d[0],d[1])*0.72);
+    grad.addColorStop(0,"rgba(30,18,6,0)");grad.addColorStop(1,"rgba(30,18,6,"+(vig*0.85)+")");
+    ctx.fillStyle=grad;ctx.fillRect(0,0,d[0],d[1]);
+  }
+  setMeta("Sepia <b>"+Math.round(sepia*100)+"%</b> · vignette "+Math.round(vig*100)+"% · grain "+grain+" · "+d[0]+" × "+d[1]+" px");
+  stdDownload("image/jpeg",0.92,"-vintage","⬇ Download vintage photo");
+}
+function processSocial(){
+  var preset=SOCIAL[state.socialPreset||0];
+  var dims=preset[1].split("x").map(Number),W=dims[0],H=dims[1];
+  var fit=val("opt-fit")||"cover",bgc=val("opt-bg")||"#111111",fmt=val("opt-format")||"image/jpeg";
+  canvas.width=W;canvas.height=H;
+  ctx.fillStyle=bgc;ctx.fillRect(0,0,W,H);
+  var s=fit==="cover"?Math.max(W/state.img.naturalWidth,H/state.img.naturalHeight)
+                     :Math.min(W/state.img.naturalWidth,H/state.img.naturalHeight);
+  var dw=state.img.naturalWidth*s,dh=state.img.naturalHeight*s;
+  ctx.imageSmoothingQuality="high";
+  ctx.drawImage(state.img,(W-dw)/2,(H-dh)/2,dw,dh);
+  showCanvas();setExtra("");
+  setMeta("<b>"+esc(preset[0])+"</b> · exact output "+W+" × "+H+" px · "+(fit==="cover"?"filled frame (edges cropped)":"whole photo fitted with bars"));
+  stdDownload(fmt,0.92,"-"+W+"x"+H,"⬇ Download "+W+" × "+H);
+}
+
+/* keep canvas click only for picker */
+document.addEventListener("click",function(){if(state.tool!=="picker")canvas.onclick=null});
+
+/* init */
+renderGrid("");
+</script>
+</body>
+</html>
