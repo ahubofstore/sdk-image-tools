@@ -159,9 +159,9 @@ footer.site{margin-top:56px;border-top:1.5px solid var(--line);background:var(--
     </a>
     <nav class="main" aria-label="Main">
       <button data-nav="home" class="active">Tools</button>
-      <button data-nav="about">About</button>
+      <button data-nav="about">About Us</button>
       <button data-nav="privacy">Privacy Policy</button>
-      <button data-nav="contact">Contact</button>
+      <button data-nav="contact">Contact Us</button>
     </nav>
   </div>
 </header>
@@ -220,7 +220,8 @@ footer.site{margin-top:56px;border-top:1.5px solid var(--line);background:var(--
 
   <!-- ABOUT -->
   <section id="view-about" class="page" hidden>
-    <h2>About SDK Image Tools</h2>
+    <h2>About Us</h2>
+    <p>SDK Image Tools gives you 15 free photo tools that work right in your web browser — no sign-up and no account needed. We built SDK Image Tools to make everyday photo tasks simple, fast and free for everyone, on any phone or computer.</p>
     <p>SDK Image Tools is a free collection of <b>15 everyday photo tools</b> built for students, shopkeepers, sellers and creators who need quick edits without installing heavy software.</p>
     <h3>What you can do here</h3>
     <ul>
@@ -260,8 +261,8 @@ footer.site{margin-top:56px;border-top:1.5px solid var(--line);background:var(--
 
   <!-- CONTACT -->
   <section id="view-contact" class="page" hidden>
-    <h2>Contact</h2>
-    <p>Found a bug, or want a new photo tool added? Send an email and describe the tool or the problem — a screenshot helps.</p>
+    <h2>Contact Us</h2>
+    <p>Questions, feedback, or a tool that is not working the way it should? We would love to hear from you. We read every message and reply as soon as we can.</p>
     <p><b>Email:</b> <a href="mailto:ahubofstore@gmail.com">ahubofstore@gmail.com</a></p>
     <p><a class="btn brand" href="mailto:ahubofstore@gmail.com?subject=SDK%20Image%20Tools">Write an email</a></p>
     <h3>Before you write</h3>
@@ -278,9 +279,9 @@ footer.site{margin-top:56px;border-top:1.5px solid var(--line);background:var(--
     <span><b style="color:var(--ink)">SDK Image Tools</b> — free photo tools — short photo links plus 14 in-browser tools.</span>
     <nav aria-label="Footer">
       <button data-nav="home">Tools</button>
-      <button data-nav="about">About</button>
+      <button data-nav="about">About Us</button>
       <button data-nav="privacy">Privacy Policy</button>
-      <button data-nav="contact">Contact</button>
+      <button data-nav="contact">Contact Us</button>
     </nav>
   </div>
 </footer>
@@ -365,7 +366,8 @@ function showView(name){
   $$("nav.main button").forEach(function(b){b.classList.toggle("active",b.dataset.nav===name)});
   window.scrollTo({top:0,behavior:"smooth"});
 }
-$$("[data-nav]").forEach(function(el){el.addEventListener("click",function(e){e.preventDefault();showView(el.dataset.nav)})});
+$$("[data-nav]").forEach(function(el){el.addEventListener("click",function(e){e.preventDefault();history.replaceState(null,"","#"+el.dataset.nav);showView(el.dataset.nav)})});
+(function(){var h=(location.hash||"").replace("#","");if(["about","privacy","contact"].indexOf(h)>-1)showView(h)})();
 
 /* ---------- image loading ---------- */
 function loadImageFile(file,cb){
